@@ -28,19 +28,16 @@ It uses a Convolutional Neural Network (CNN) built with TensorFlow and provides 
 
 ## 4. Project Structure
 
+## 4. Project Structure
+
 ```text
-Deep Fake Detection System/
-│
-├── dataset/
-│   ├── raw/
-│   ├── train/
-│   ├── validation/
-│   └── test/
+DeepFake-Detection-System/
 │
 ├── models/
 │   └── deepfake_cnn.keras
 │
 ├── src/
+│   ├── app.py
 │   ├── prepare_dataset.py
 │   ├── train_model.py
 │   ├── evaluate_model.py
@@ -49,13 +46,13 @@ Deep Fake Detection System/
 ├── templates/
 │   └── index.html
 │
-├── static/
-│
-├── app.py (Flask application is currently in src/)
-│
+├── .gitignore
+├── LICENSE
 ├── requirements.txt
 └── README.md
 ```
+
+**Note:** The dataset and Python virtual environment are maintained locally and are not uploaded to this repository.
 
 ## 5. Working Process
 
