@@ -1,0 +1,32 @@
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+
+# Virtual environments
+venv/
+.venv/
+env/
+
+# Dataset folders
+dataset/
+raw/
+train/
+validation/
+test/
+
+# Uploaded files
+uploads/
+
+# IDE files
+.vscode/
+.idea/
+
+# Environment variables
+.env
+
+# Temporary files
+*.log
+.DS_Store
+Thumbs.db

@@ -1,0 +1,247 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DeepFake Detection System</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #10172a, #172e52, #244b70);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 30px 15px;
+            color: #fff;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 650px;
+            background: #ffffff;
+            color: #172033;
+            border-radius: 20px;
+            padding: 40px;
+            text-align: center;
+            box-shadow: 0 15px 45px rgba(0,0,0,0.3);
+        }
+
+        .icon {
+            font-size: 48px;
+            margin-bottom: 15px;
+        }
+
+        h1 {
+            font-size: 30px;
+            margin-bottom: 12px;
+            color: #18345c;
+        }
+
+        .description {
+            color: #68758a;
+            line-height: 1.6;
+            margin-bottom: 30px;
+        }
+
+        .upload-box {
+            border: 2px dashed #9aafd0;
+            border-radius: 14px;
+            padding: 30px 15px;
+            background: #f5f8ff;
+            margin-bottom: 22px;
+        }
+
+        .upload-box p {
+            color: #52647e;
+            margin-bottom: 15px;
+        }
+
+        input[type="file"] {
+            width: 100%;
+            max-width: 350px;
+            padding: 10px;
+            color: #34445c;
+        }
+
+        button {
+            width: 100%;
+            background: #2457c5;
+            color: white;
+            border: none;
+            padding: 15px;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #173e94;
+        }
+
+        button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        #preview {
+            display: none;
+            max-width: 230px;
+            max-height: 230px;
+            object-fit: contain;
+            margin: 20px auto;
+            border-radius: 12px;
+            border: 3px solid #e2eaf7;
+        }
+
+        .result {
+            margin-top: 28px;
+            padding: 25px;
+            background: #edf3ff;
+            border-radius: 14px;
+        }
+
+        .result h2 {
+            color: #18345c;
+            margin-bottom: 15px;
+        }
+
+        .prediction {
+            font-size: 25px;
+            font-weight: bold;
+            margin: 12px 0;
+            color: #2457c5;
+        }
+
+        .score {
+            color: #52647e;
+            font-size: 16px;
+        }
+
+        .disclaimer {
+            margin-top: 28px;
+            color: #8993a3;
+            font-size: 12px;
+            line-height: 1.6;
+        }
+
+        footer {
+            margin-top: 20px;
+            font-size: 12px;
+            color: #a0a9b8;
+        }
+
+        @media (max-width: 500px) {
+            .container {
+                padding: 25px 18px;
+            }
+
+            h1 {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <div class="icon">🛡️</div>
+
+        <h1>DeepFake Detection System</h1>
+
+        <p class="description">
+            An AI-powered image analysis system that classifies
+            uploaded face images as Real or AI-generated.
+        </p>
+
+        <form method="POST" enctype="multipart/form-data">
+
+            <div class="upload-box">
+                <p>Select a face image to analyse</p>
+
+                <input
+                    type="file"
+                    name="image"
+                    id="imageInput"
+                    accept=".jpg,.jpeg,.png"
+                    required
+                >
+
+                <img id="preview" alt="Selected image preview">
+            </div>
+
+            <button type="submit" id="analyseButton">
+                Analyse Image
+            </button>
+
+        </form>
+
+        {% if prediction %}
+        <div class="result">
+
+            <h2>Analysis Result</h2>
+
+            <div class="prediction">
+                {{ prediction }}
+            </div>
+
+            <p class="score">
+                Model Score: <strong>{{ score }}%</strong>
+            </p>
+
+        </div>
+        {% endif %}
+
+        <p class="disclaimer">
+            Disclaimer: This is an experimental AI model prediction.
+            It should not be treated as proof of authenticity.
+        </p>
+
+        <footer>
+            DeepFake Detection System | CNN-Based Image Classification
+        </footer>
+
+    </div>
+
+    <script>
+        const imageInput = document.getElementById("imageInput");
+        const preview = document.getElementById("preview");
+        const form = document.querySelector("form");
+        const button = document.getElementById("analyseButton");
+
+        imageInput.addEventListener("change", function () {
+            const file = this.files[0];
+
+            if (file) {
+                if (!["image/jpeg", "image/png"].includes(file.type)) {
+                    alert("Please select a JPG or PNG image.");
+                    this.value = "";
+                    preview.style.display = "none";
+                    return;
+                }
+
+                preview.src = URL.createObjectURL(file);
+                preview.style.display = "block";
+            }
+        });
+
+        form.addEventListener("submit", function () {
+            button.textContent = "Analysing Image...";
+            button.disabled = true;
+        });
+    </script>
+
+</body>
+</html>
